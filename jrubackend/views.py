@@ -5,6 +5,8 @@ from rest_framework import status
 from django.contrib.auth.models import User
 from django.contrib.auth import authenticate
 from rest_framework_simplejwt.tokens import RefreshToken
+from django.views.decorators.csrf import csrf_exempt
+from rest_framework.decorators import api_view, permission_classes
 
 def get_tokens_for_user(user):
     """Generate JWT tokens for user"""
@@ -15,6 +17,7 @@ def get_tokens_for_user(user):
     }
 
 @api_view(['POST'])
+@csrf_exempt
 def signup(request):
     name = request.data.get("name")
     email = request.data.get("email")
@@ -53,6 +56,7 @@ def signup(request):
     }, status=status.HTTP_201_CREATED)
 
 @api_view(['POST'])
+@csrf_exempt
 def login_user(request):
     email = request.data.get("email")
     password = request.data.get("password")
